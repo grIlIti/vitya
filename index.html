@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Витя на Шри-Ланке v12 — музыка из файла lepyestki.mp3</title>
+<title>Витя v15 — 9 мини-игр, меню, Голда Коч Пантера, бомбоубежище</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -58,6 +58,21 @@
     min-width: 130px; padding: 14px 20px; font-size: 16px;
     touch-action: none;
   }
+
+  .victory-menu {
+    position: absolute; inset: 0; z-index: 15; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(13,31,36,0.95); color: #f4f9fa; gap: 12px; padding: 20px;
+    overflow-y: auto;
+  }
+  .victory-menu.show { display: flex; }
+  .victory-menu h2 { margin: 0; font-size: 28px; color: #ffca28; }
+  .victory-menu p { margin: 0; font-size: 14px; opacity: 0.85; }
+  .victory-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; width: 100%; max-width: 760px; margin-top: 10px;
+  }
+  .victory-grid button { padding: 12px 8px; font-size: 13px; }
 
   @keyframes sunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes sunPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
@@ -221,6 +236,17 @@
     0% { opacity: 0; transform: scale(2) rotate(-8deg); }
     100% { opacity: 1; transform: scale(1) rotate(-4deg); }
   }
+
+  .kicked { animation: kickShake 0.5s ease-in-out; }
+  @keyframes kickShake {
+    0%, 100% { transform: translate(0,0) rotate(0); }
+    20% { transform: translate(-6px, -4px) rotate(-8deg); }
+    40% { transform: translate(6px, 4px) rotate(8deg); }
+    60% { transform: translate(-5px, -3px) rotate(-6deg); }
+    80% { transform: translate(5px, 3px) rotate(6deg); }
+  }
+  .flash-red { animation: flashRed .35s infinite alternate; }
+  @keyframes flashRed { from { opacity: .2; } to { opacity: .7; } }
 </style>
 </head>
 <body>
@@ -527,6 +553,14 @@
           <path d="M-5 -46 Q 0 -41, 5 -46" fill="none" stroke="#3e1a1a" stroke-width="1.8" stroke-linecap="round" />
         </g>
         <text x="450" y="470" text-anchor="middle" font-size="20" font-weight="800" fill="#1c2529" opacity="0.9">Витя вернулся в школу полностью загорелым ☀️</text>
+
+        <!-- ШУТКА ПРО ГОЛДУ КОЧ ПАНТЕРУ -->
+        <g id="goldaBubble" style="display:none;">
+          <rect x="210" y="140" width="230" height="60" rx="16" fill="#ffffff" stroke="#ff3d00" stroke-width="3" />
+          <polygon points="340,200 370,200 385,228" fill="#ffffff" stroke="#ff3d00" stroke-width="3" stroke-linejoin="round" />
+          <line x1="342" y1="200" x2="368" y2="200" stroke="#ffffff" stroke-width="4" />
+          <text x="325" y="177" text-anchor="middle" font-size="17" font-weight="900" fill="#d84315">ГОЛДА КОЧ ПАНТЕРА!</text>
+        </g>
       </g>
 
       <!-- КОРИДОР -->
@@ -811,7 +845,6 @@
         <rect y="400" width="900" height="6" fill="#607d8b" />
         <rect x="0" y="432" width="900" height="5" fill="#455a64" />
         <rect x="0" y="444" width="900" height="5" fill="#455a64" />
-
         <text x="880" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#1c2529" opacity="0.85">♪ На куски — Лепестки</text>
 
         <g id="grabTrainGroup">
@@ -897,7 +930,6 @@
         <rect y="400" width="900" height="80" fill="#8fa3a8" />
         <rect y="400" width="900" height="8" fill="#607d8b" />
         <rect x="0" y="408" width="900" height="4" fill="#455a64" />
-
         <text x="880" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#1c2529" opacity="0.85">♪ На куски — Лепестки</text>
 
         <g id="chaseVitya" transform="translate(500, 370)">
@@ -962,12 +994,10 @@
           <circle cx="700" cy="40" r="2" /><circle cx="820" cy="90" r="1.5" />
         </g>
         <rect y="420" width="900" height="60" fill="#1a2a3a" />
-
         <g stroke="#ffeb3b" stroke-width="2" opacity="0.7">
           <line x1="0" y1="120" x2="900" y2="120" />
           <line x1="0" y1="140" x2="900" y2="140" />
         </g>
-
         <text x="880" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#ffffff" opacity="0.85">♪ На куски — Лепестки</text>
 
         <g id="roofVitya" transform="translate(250, 320)">
@@ -998,6 +1028,251 @@
         </g>
       </g>
 
+      <!-- ПОБЕГ ПО КРЫШАМ -->
+      <g id="jRoofEscapeScene" style="display:none;">
+        <rect width="900" height="480" fill="#0a1a2a" />
+        <g fill="#ffffff" opacity="0.8">
+          <circle cx="100" cy="50" r="2" /><circle cx="250" cy="80" r="1.5" />
+          <circle cx="400" cy="30" r="2" /><circle cx="550" cy="70" r="1.5" />
+          <circle cx="700" cy="40" r="2" /><circle cx="820" cy="90" r="1.5" />
+        </g>
+        <rect y="420" width="900" height="60" fill="#1a2a3a" />
+        <g stroke="#ffeb3b" stroke-width="2" opacity="0.7">
+          <line x1="0" y1="120" x2="900" y2="120" />
+          <line x1="0" y1="140" x2="900" y2="140" />
+        </g>
+        <text x="880" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#ffffff" opacity="0.85">♪ На куски — Лепестки</text>
+
+        <g id="escapeVitya" transform="translate(120, 360)">
+          <rect x="-6" y="0" width="10" height="22" fill="#1c1c1c" /><rect x="4" y="0" width="10" height="22" fill="#1c1c1c" />
+          <rect x="-12" y="-28" width="26" height="30" rx="6" fill="#0288d1" />
+          <path d="M-6 -27 Q 0 -20, 6 -27" fill="none" stroke="#01579b" stroke-width="2" stroke-linecap="round" />
+          <rect x="-20" y="-26" width="9" height="22" rx="4.5" fill="#7a4a2a" />
+          <rect x="11" y="-26" width="9" height="22" rx="4.5" fill="#7a4a2a" />
+          <circle cx="0" cy="-44" r="14" fill="#7a4a2a" />
+          <path d="M-14 -53 Q -8 -68, 14 -64 Q 17 -54, 14 -46 Q 0 -58, -14 -53 Z" fill="#dcdcdc" stroke="#b8b8b8" stroke-width="1" />
+          <circle cx="-5" cy="-44" r="2" fill="#1c2529" /><circle cx="5" cy="-44" r="2" fill="#1c2529" />
+        </g>
+
+        <g id="escapeTB" transform="translate(60, 360)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c2a3a" /><rect x="4" y="0" width="12" height="26" fill="#1c2a3a" />
+          <rect x="-18" y="-36" width="38" height="36" rx="6" fill="#1c2a3a" />
+          <rect x="-12" y="-34" width="20" height="6" fill="#ffd54f" />
+          <circle cx="0" cy="-58" r="16" fill="#e8c49a" />
+          <path d="M-16 -64 Q 0 -76, 16 -64 L 16 -58 Q 0 -66, -16 -58 Z" fill="#1c2a3a" />
+          <circle cx="-5" cy="-58" r="2.5" fill="#1c2529" /><circle cx="5" cy="-58" r="2.5" fill="#1c2529" />
+          <rect x="-14" y="-46" width="28" height="6" fill="#ffd54f" />
+        </g>
+
+        <g id="escapePlatforms"></g>
+
+        <g id="escapeUI">
+          <rect x="230" y="16" width="440" height="44" rx="8" fill="rgba(13,31,36,0.85)" />
+          <text x="260" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Побег от ТБ:</text>
+          <rect x="380" y="32" width="260" height="18" rx="4" fill="#455a64" />
+          <rect id="escapeProgress" x="380" y="32" width="0" height="18" rx="4" fill="#4caf50" />
+        </g>
+
+        <g id="escapeResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="escapeResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="escapeResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
+      <!-- ДИСПЕТЧЕР -->
+      <g id="jDispatcherScene" style="display:none;">
+        <rect width="900" height="480" fill="#1a2a3a" />
+        <rect y="420" width="900" height="60" fill="#0f1f2f" />
+        <g stroke="#455a64" stroke-width="2"><line x1="0" y1="360" x2="900" y2="360" /></g>
+        <g stroke="#607d8b" stroke-width="4">
+          <line x1="0" y1="360" x2="900" y2="360" /><line x1="0" y1="380" x2="900" y2="380" />
+        </g>
+        <text x="880" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#ffffff" opacity="0.85">♪ На куски — Лепестки</text>
+        <text x="450" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">🚂 Диспетчер</text>
+        <text x="450" y="110" text-anchor="middle" font-size="14" fill="#cfd8dc">Стрелки переключают путь поезда. Не дай ему врезаться!</text>
+
+        <g id="dispatcherTrain" transform="translate(100, 360)">
+          <rect x="0" y="-40" width="120" height="40" fill="#e8e8e8" />
+          <path d="M 0,-40 L 120,-40 L 100,-60 L 20,-60 Z" fill="#555" />
+          <rect x="0" y="-25" width="120" height="8" fill="#ff9800" />
+          <rect x="40" y="-60" width="30" height="15" fill="#1a3a5a" />
+          <circle cx="20" cy="0" r="8" fill="#222" /><circle cx="80" cy="0" r="8" fill="#222" />
+        </g>
+
+        <g id="dispatcherSwitches"></g>
+
+        <g id="dispatcherUI">
+          <text x="450" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Путь:</text>
+          <text id="dispatcherPath" x="450" y="170" text-anchor="middle" font-size="28" font-weight="900" fill="#ffeb3b">?</text>
+        </g>
+
+        <g id="dispatcherResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="dispatcherResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="dispatcherResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
+      <!-- БОМБОУБЕЖИЩЕ -->
+      <g id="jBombScene" style="display:none;">
+        <rect width="900" height="480" fill="#1a1a1a" />
+        <rect width="900" height="360" fill="#3a3a3a" />
+        <g stroke="#555" stroke-width="2" opacity="0.7">
+          <line x1="0" y1="60" x2="900" y2="60" /><line x1="0" y1="120" x2="900" y2="120" />
+          <line x1="0" y1="180" x2="900" y2="180" /><line x1="0" y1="240" x2="900" y2="240" />
+          <line x1="0" y1="300" x2="900" y2="300" />
+        </g>
+        <rect y="360" width="900" height="120" fill="#1a1a1a" />
+        <rect x="700" y="120" width="150" height="240" rx="8" fill="#555" stroke="#222" stroke-width="4" />
+        <circle cx="775" cy="240" r="70" fill="#666" stroke="#222" stroke-width="4" />
+        <circle cx="775" cy="240" r="10" fill="#222" />
+        <g stroke="#444" stroke-width="3">
+          <line x1="775" y1="180" x2="775" y2="300" />
+          <line x1="715" y1="240" x2="835" y2="240" />
+        </g>
+        <text x="775" y="390" text-anchor="middle" font-size="16" font-weight="800" fill="#ffca28">БОМБОУБЕЖИЩЕ</text>
+        <circle id="bombRedLamp" cx="450" cy="30" r="14" fill="#444" />
+
+        <g id="bombVitya" transform="translate(220, 340)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c1c1c" /><rect x="4" y="0" width="12" height="26" fill="#1c1c1c" />
+          <rect x="-16" y="-34" width="34" height="36" rx="6" fill="#0288d1" />
+          <circle cx="0" cy="-54" r="16" fill="#7a4a2a" />
+          <path d="M-16 -64 Q -8 -80, 16 -76 Q 19 -64, 16 -56 Q 0 -68, -16 -64 Z" fill="#dcdcdc" stroke="#b8b8b8" />
+          <circle cx="-5" cy="-54" r="2.4" fill="#1c2529" /><circle cx="5" cy="-54" r="2.4" fill="#1c2529" />
+        </g>
+
+        <g id="bombFriend1" transform="translate(360, 340)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c1c1c" /><rect x="4" y="0" width="12" height="26" fill="#1c1c1c" />
+          <rect x="-16" y="-34" width="34" height="36" rx="6" fill="#558b2f" />
+          <circle cx="0" cy="-54" r="16" fill="#f5cfa0" />
+          <path d="M-16 -64 Q -8 -80, 16 -76 Q 19 -64, 16 -56 Q 0 -68, -16 -64 Z" fill="#1c2529" />
+          <circle cx="-5" cy="-54" r="2.4" fill="#1c2529" /><circle cx="5" cy="-54" r="2.4" fill="#1c2529" />
+        </g>
+        <g id="bombFriend2" transform="translate(500, 340)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c1c1c" /><rect x="4" y="0" width="12" height="26" fill="#1c1c1c" />
+          <rect x="-16" y="-34" width="34" height="36" rx="6" fill="#6a1b9a" />
+          <circle cx="0" cy="-54" r="16" fill="#d4a373" />
+          <path d="M-16 -64 Q -8 -80, 16 -76 Q 19 -64, 16 -56 Q 0 -68, -16 -64 Z" fill="#ffd54f" />
+          <circle cx="-5" cy="-54" r="2.4" fill="#1c2529" /><circle cx="5" cy="-54" r="2.4" fill="#1c2529" />
+        </g>
+
+        <!-- Сцена побега -->
+        <g id="bombEscapeGroup" style="display:none;">
+          <rect width="900" height="480" fill="#0a1a2a" />
+          <text x="450" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#ffeb3b">ШУХЕР! Витя убежал…</text>
+          <text x="450" y="95" text-anchor="middle" font-size="15" fill="#cfd8dc">Друзей поймали ЧОПы</text>
+          <g id="bombVityaRun" transform="translate(150, 340)">
+            <rect x="-8" y="0" width="12" height="26" fill="#1c1c1c" /><rect x="4" y="0" width="12" height="26" fill="#1c1c1c" />
+            <rect x="-16" y="-34" width="34" height="36" rx="6" fill="#0288d1" />
+            <circle cx="0" cy="-54" r="16" fill="#7a4a2a" />
+            <path d="M-16 -64 Q -8 -80, 16 -76 Q 19 -64, 16 -56 Q 0 -68, -16 -64 Z" fill="#dcdcdc" stroke="#b8b8b8" />
+            <circle cx="-5" cy="-54" r="2.4" fill="#1c2529" /><circle cx="5" cy="-54" r="2.4" fill="#1c2529" />
+          </g>
+        </g>
+
+        <text id="bombText" x="450" y="440" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Сидим в убежище…</text>
+      </g>
+
+      <!-- СЛЕДУЮЩИЙ ДЕНЬ: ПРЯТКИ ПО ШКОЛЕ (бомбоубежище) -->
+      <g id="jSchoolHideScene" style="display:none;">
+        <rect width="900" height="480" fill="#d7ccc8" />
+        <rect y="330" width="900" height="150" fill="#8d6e63" />
+        <rect y="380" width="900" height="100" fill="#a1887f" />
+        <g stroke="#6d4c41" stroke-width="2">
+          <line x1="0" y1="405" x2="900" y2="405" /><line x1="0" y1="430" x2="900" y2="430" />
+        </g>
+        <g>
+          <rect x="120" y="180" width="80" height="220" fill="#455a64" stroke="#263238" stroke-width="3" />
+          <rect x="210" y="180" width="80" height="220" fill="#455a64" stroke="#263238" stroke-width="3" />
+          <rect x="300" y="180" width="80" height="220" fill="#455a64" stroke="#263238" stroke-width="3" />
+        </g>
+        <text x="450" y="60" text-anchor="middle" font-size="24" font-weight="900" fill="#1c2529">На следующий день: спрячься от ЧОПов</text>
+
+        <g id="hideVitya" transform="translate(250, 340)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c1c1c" /><rect x="4" y="0" width="12" height="26" fill="#1c1c1c" />
+          <rect x="-16" y="-34" width="34" height="36" rx="6" fill="#0288d1" />
+          <circle cx="0" cy="-54" r="16" fill="#7a4a2a" />
+          <path d="M-16 -64 Q -8 -80, 16 -76 Q 19 -64, 16 -56 Q 0 -68, -16 -64 Z" fill="#dcdcdc" stroke="#b8b8b8" />
+          <circle cx="-5" cy="-54" r="2.4" fill="#1c2529" /><circle cx="5" cy="-54" r="2.4" fill="#1c2529" />
+        </g>
+
+        <g id="hideChop" transform="translate(700, 340)">
+          <rect x="-8" y="0" width="12" height="26" fill="#1c2a3a" /><rect x="4" y="0" width="12" height="26" fill="#1c2a3a" />
+          <rect x="-18" y="-36" width="38" height="36" rx="6" fill="#1c2a3a" />
+          <rect x="-12" y="-34" width="20" height="6" fill="#ffd54f" />
+          <circle cx="0" cy="-58" r="16" fill="#e8c49a" />
+          <path d="M-16 -64 Q 0 -76, 16 -64 L 16 -58 Q 0 -66, -16 -58 Z" fill="#1c2a3a" />
+          <rect x="-14" y="-46" width="28" height="6" fill="#ffd54f" />
+        </g>
+
+        <text id="hideText" x="450" y="440" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Нажми «ПРЯТАТЬСЯ» в нужный момент!</text>
+
+        <g id="hideResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="hideResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="hideResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
+      <!-- ТИР -->
+      <g id="jTirScene" style="display:none;">
+        <rect width="900" height="480" fill="#1f2a1a" />
+        <text x="450" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">🎯 Тир — стреляй по мишеням!</text>
+        <text id="tirScore" x="450" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#ffeb3b">Очки: 0 · Осталось: 10 сек</text>
+        <g id="tirTargets"></g>
+        <g id="tirResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="tirResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="tirResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
+      <!-- ПОВТОРИ ПОСЛЕДОВАТЕЛЬНОСТЬ -->
+      <g id="jSimonScene" style="display:none;">
+        <rect width="900" height="480" fill="#1a1f2a" />
+        <text x="450" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">🧩 Повтори последовательность</text>
+        <text id="simonInfo" x="450" y="95" text-anchor="middle" font-size="18" font-weight="700" fill="#ffeb3b">Уровень 1</text>
+        <g id="simonButtons">
+          <rect id="simonBtn0" x="300" y="150" width="120" height="120" rx="12" fill="#4caf50" stroke="#fff" stroke-width="3" style="cursor:pointer;" />
+          <rect id="simonBtn1" x="480" y="150" width="120" height="120" rx="12" fill="#f44336" stroke="#fff" stroke-width="3" style="cursor:pointer;" />
+          <rect id="simonBtn2" x="300" y="290" width="120" height="120" rx="12" fill="#2196f3" stroke="#fff" stroke-width="3" style="cursor:pointer;" />
+          <rect id="simonBtn3" x="480" y="290" width="120" height="120" rx="12" fill="#ffeb3b" stroke="#fff" stroke-width="3" style="cursor:pointer;" />
+        </g>
+        <g id="simonResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="simonResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="simonResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
+      <!-- ГОНКА НА ТАПКАХ -->
+      <g id="jRaceScene" style="display:none;">
+        <rect width="900" height="480" fill="#1a3a2a" />
+        <text x="450" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">🏁 Гонка на тапках</text>
+        <text id="raceInfo" x="450" y="90" text-anchor="middle" font-size="16" fill="#cfd8dc">Жми «ТАПОК» быстро! Первый до финиша — победа.</text>
+        <g id="raceTracks">
+          <rect x="100" y="150" width="700" height="60" rx="8" fill="#333" stroke="#fff" stroke-width="2" />
+          <rect x="100" y="240" width="700" height="60" rx="8" fill="#333" stroke="#fff" stroke-width="2" />
+          <line x1="760" y1="150" x2="760" y2="300" stroke="#ffeb3b" stroke-width="4" stroke-dasharray="8 6" />
+        </g>
+        <text x="130" y="140" font-size="14" fill="#fff">Ты</text>
+        <text x="130" y="230" font-size="14" fill="#fff">Соперник</text>
+        <g id="racePlayer" transform="translate(100, 160)">
+          <rect x="0" y="0" width="60" height="40" rx="6" fill="#ff5722" />
+          <circle cx="15" cy="40" r="6" fill="#222" /><circle cx="45" cy="40" r="6" fill="#222" />
+        </g>
+        <g id="raceOpponent" transform="translate(100, 250)">
+          <rect x="0" y="0" width="60" height="40" rx="6" fill="#2196f3" />
+          <circle cx="15" cy="40" r="6" fill="#222" /><circle cx="45" cy="40" r="6" fill="#222" />
+        </g>
+        <g id="raceResult" style="display:none;">
+          <rect x="200" y="180" width="500" height="140" rx="16" fill="rgba(13,31,36,0.95)" stroke="#fff" stroke-width="3" />
+          <text id="raceResultText" x="450" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">…</text>
+          <text id="raceResultHint" x="450" y="280" text-anchor="middle" font-size="16" fill="#cfd8dc">…</text>
+        </g>
+      </g>
+
       <!-- ПОБЕДА -->
       <g id="jVictoryScene" style="display:none;">
         <rect width="900" height="480" fill="#0d1f24" />
@@ -1007,22 +1282,35 @@
         </g>
         <text x="450" y="170" text-anchor="middle" font-size="48" font-weight="900" fill="#ffca28">🏆 ПОБЕДА!</text>
         <text x="450" y="220" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f9fa">Все концовки пройдены</text>
-        <text x="450" y="270" text-anchor="middle" font-size="18" fill="#cfd8dc">Витя пережил школу, огонь,</text>
-        <text x="450" y="296" text-anchor="middle" font-size="18" fill="#cfd8dc">электричку, ТБшников и крыши вагонов.</text>
-        <text x="450" y="330" text-anchor="middle" font-size="16" fill="#8fa3a8">Но это ещё не всё…</text>
-        <g>
-          <circle cx="450" cy="400" r="34" fill="#ff5722" />
-          <text x="450" y="410" text-anchor="middle" font-size="32" fill="#fff">▶</text>
-        </g>
-        <text x="450" y="460" text-anchor="middle" font-size="14" fill="#8fa3a8">Нажми, чтобы начать заново</text>
+        <text x="450" y="270" text-anchor="middle" font-size="18" fill="#cfd8dc">Витя пережил школу, огонь, электричку,</text>
+        <text x="450" y="296" text-anchor="middle" font-size="18" fill="#cfd8dc">ТБшников, крыши, побег, диспетчера,</text>
+        <text x="450" y="322" text-anchor="middle" font-size="18" fill="#cfd8dc">бомбоубежище, тир, симон и гонку!</text>
+        <text x="450" y="355" text-anchor="middle" font-size="16" fill="#8fa3a8">Выбери любую игру ниже или начни заново</text>
       </g>
 
       <rect id="jFade" x="0" y="0" width="900" height="480" fill="#000" opacity="0" style="transition: opacity 0.35s ease; pointer-events: none;" />
     </svg>
 
-    <!-- WASTED -->
     <div class="wasted-overlay" id="wastedOverlay">
       <div class="wasted-text">ПОТРАЧЕНО</div>
+    </div>
+
+    <!-- МЕНЮ ВЫБОРА ПОСЛЕ ПОБЕДЫ -->
+    <div class="victory-menu" id="victoryMenu">
+      <h2>🏆 Все концовки пройдены!</h2>
+      <p>Выбери любую мини-игру или начни заново</p>
+      <div class="victory-grid">
+        <button data-game="grab">🚂 Зацепер</button>
+        <button data-game="chase">🏃 Побег от ТБ</button>
+        <button data-game="roof">🏆 Крыши</button>
+        <button data-game="escape">🏃‍♂️ Побег по крышам</button>
+        <button data-game="dispatcher">🚂 Диспетчер</button>
+        <button data-game="bomb">💣 Бомбоубежище</button>
+        <button data-game="tir">🎯 Тир</button>
+        <button data-game="simon">🧩 Последовательность</button>
+        <button data-game="race">🏁 Гонка на тапках</button>
+        <button data-game="restart" style="background:#ff5722;">🔄 Начать заново</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1058,10 +1346,39 @@
       <div class="mg-hint">Прыгай по крышам вагонов — не упади!</div>
       <button id="roofJumpBtn" class="juice-btn mg-btn" type="button">ПРЫЖОК</button>
     </div>
+    <div class="mg-inner" id="escapePanel">
+      <div class="mg-hint">Прыгай через зазоры между вагонами — ТБ не дремлют!</div>
+      <button id="escapeJumpBtn" class="juice-btn mg-btn" type="button">ПРЫЖОК</button>
+    </div>
+    <div class="mg-inner" id="dispatcherPanel">
+      <div class="mg-hint">Переключай стрелки — веди поезд по правильному пути!</div>
+      <button id="dispatcherLeftBtn" class="secondary mg-btn" type="button">◀ ВЛЕВО</button>
+      <button id="dispatcherRightBtn" class="juice-btn mg-btn" type="button">ВПРАВО ▶</button>
+    </div>
+    <div class="mg-inner" id="bombPanel">
+      <div class="mg-hint">Нажми ШУХЕР, когда приедут ЧОПы. Затем на следующий день жми ПРЯТАТЬСЯ!</div>
+      <button id="bombShuherBtn" class="secondary mg-btn" type="button">ШУХЕР!</button>
+      <button id="bombHideBtn" class="juice-btn mg-btn" type="button">ПРЯТАТЬСЯ</button>
+    </div>
+    <div class="mg-inner" id="tirPanel">
+      <div class="mg-hint">Кликай по мишеням за 10 секунд!</div>
+      <button id="tirStartBtn" class="juice-btn mg-btn" type="button">СТАРТ</button>
+    </div>
+    <div class="mg-inner" id="simonPanel">
+      <div class="mg-hint">Запомни и повтори последовательность кнопок!</div>
+      <button id="simonStartBtn" class="juice-btn mg-btn" type="button">СТАРТ</button>
+    </div>
+    <div class="mg-inner" id="racePanel">
+      <div class="mg-hint">Жми как можно быстрее, чтобы обогнать соперника!</div>
+      <button id="raceTapBtn" class="juice-btn mg-btn" type="button">ТАПОК!</button>
+    </div>
+    <div class="mg-inner" id="kickedPanel">
+      <div class="mg-hint">Витя сказал «ГОЛДА КОЧ ПАНТЕРА» — отпинай его!</div>
+      <button id="kickBtn" class="juice-btn mg-btn" type="button">👊 ОТПИНАТЬ</button>
+    </div>
   </div>
 </div>
 
-<!-- АУДИОФАЙЛ: положи lepyestki.mp3 рядом с HTML -->
 <audio id="bgm" src="lepyestki.mp3" loop preload="auto" style="display:none;"></audio>
 
 <script>
@@ -1107,7 +1424,15 @@
   const jGrabScene = $('jGrabScene');
   const jChaseScene = $('jChaseScene');
   const jRoofScene = $('jRoofScene');
+  const jRoofEscapeScene = $('jRoofEscapeScene');
+  const jDispatcherScene = $('jDispatcherScene');
+  const jBombScene = $('jBombScene');
+  const jSchoolHideScene = $('jSchoolHideScene');
+  const jTirScene = $('jTirScene');
+  const jSimonScene = $('jSimonScene');
+  const jRaceScene = $('jRaceScene');
   const jVictoryScene = $('jVictoryScene');
+
   const jVitya = $('jVitya');
   const jStairsVitya = $('jStairsVitya');
   const jFade = $('jFade');
@@ -1140,6 +1465,13 @@
   const trainPanel = $('trainPanel');
   const chasePanel = $('chasePanel');
   const roofPanel = $('roofPanel');
+  const escapePanel = $('escapePanel');
+  const dispatcherPanel = $('dispatcherPanel');
+  const bombPanel = $('bombPanel');
+  const tirPanel = $('tirPanel');
+  const simonPanel = $('simonPanel');
+  const racePanel = $('racePanel');
+  const kickedPanel = $('kickedPanel');
 
   const wastedOverlay = $('wastedOverlay');
   const roofVitya = $('roofVitya');
@@ -1150,7 +1482,59 @@
   const roofResultHint = $('roofResultHint');
   const decisionText = $('decisionText');
 
+  const escapeVitya = $('escapeVitya');
+  const escapeTB = $('escapeTB');
+  const escapePlatforms = $('escapePlatforms');
+  const escapeProgress = $('escapeProgress');
+  const escapeResult = $('escapeResult');
+  const escapeResultText = $('escapeResultText');
+  const escapeResultHint = $('escapeResultHint');
+
+  const dispatcherTrain = $('dispatcherTrain');
+  const dispatcherSwitches = $('dispatcherSwitches');
+  const dispatcherPath = $('dispatcherPath');
+  const dispatcherResult = $('dispatcherResult');
+  const dispatcherResultText = $('dispatcherResultText');
+  const dispatcherResultHint = $('dispatcherResultHint');
+
+  const bombText = $('bombText');
+  const bombRedLamp = $('bombRedLamp');
+  const bombEscapeGroup = $('bombEscapeGroup');
+  const bombVityaRun = $('bombVityaRun');
+  const hideText = $('hideText');
+  const hideVitya = $('hideVitya');
+  const hideChop = $('hideChop');
+  const hideResult = $('hideResult');
+  const hideResultText = $('hideResultText');
+  const hideResultHint = $('hideResultHint');
+
+  const tirScore = $('tirScore');
+  const tirTargets = $('tirTargets');
+  const tirResult = $('tirResult');
+  const tirResultText = $('tirResultText');
+  const tirResultHint = $('tirResultHint');
+
+  const simonInfo = $('simonInfo');
+  const simonBtn0 = $('simonBtn0');
+  const simonBtn1 = $('simonBtn1');
+  const simonBtn2 = $('simonBtn2');
+  const simonBtn3 = $('simonBtn3');
+  const simonResult = $('simonResult');
+  const simonResultText = $('simonResultText');
+  const simonResultHint = $('simonResultHint');
+
+  const raceInfo = $('raceInfo');
+  const racePlayer = $('racePlayer');
+  const raceOpponent = $('raceOpponent');
+  const raceResult = $('raceResult');
+  const raceResultText = $('raceResultText');
+  const raceResultHint = $('raceResultHint');
+
+  const victoryMenu = $('victoryMenu');
   const bgm = $('bgm');
+
+  const goldaBubble = $('goldaBubble');
+  const kickBtn = $('kickBtn');
 
   let screamTimeout = null;
   let soundEnabled = true;
@@ -1161,20 +1545,27 @@
   let tanProgress = 0;
   let reddenInterval = null;
 
-  let wins = { grab: false, chase: false, roof: false };
+  let wins = { grab: false, chase: false, roof: false, escape: false, dispatcher: false, bomb: false, tir: false, simon: false, race: false };
   let currentMiniGame = null;
 
   const grabGame = { active: false, speed: 0, progress: 0, stallTimer: 0, keys: { up: false, down: false } };
   const chaseGame = { active: false, vityaY: 370, vityaVy: 0, dist: 100, progress: 0, obstacles: [], time: 0, lastSpawn: 0 };
   const roofGame = { active: false, platforms: [], currentPlatform: 0, vityaX: 250, vityaY: 320, vy: 0, progress: 0, jumping: false };
+  const escapeGame = { active: false, vityaY: 360, vityaVy: 0, vityaX: 120, progress: 0, platforms: [], time: 0, lastSpawn: 0, jumping: false };
+  const dispatcherGame = { active: false, trainX: 100, trainY: 360, speed: 4, progress: 0, switches: [], currentSwitch: 0, correct: 0, wrong: 0, time: 0 };
+  const bombGame = { active: false, stage: 'shelter', chopTimer: null, escapeTimer: null, hideTimer: null, chopLooking: false, hideProgress: 0 };
+  const tirGame = { active: false, score: 0, timeLeft: 10, targets: [], timer: null, countdown: null };
+  const simonGame = { active: false, sequence: [], playerIndex: 0, level: 1, flashTimer: null };
+  const raceGame = { active: false, playerX: 100, oppX: 100, oppSpeed: 5, timer: null };
+  const kickGame = { active: false, kicked: false };
 
-  // ===== МУЗЫКА ИЗ ФАЙЛА lepyestki.mp3 =====
+  // ===== МУЗЫКА С СОХРАНЕНИЕМ ПОЗИЦИИ =====
   if (bgm) bgm.volume = 0.55;
   const music = {
     start() {
       if (!soundEnabled || !bgm) return;
       try {
-        bgm.currentTime = 0;
+        // НЕ сбрасываем currentTime — продолжаем с того места, где остановились
         const p = bgm.play();
         if (p && p.catch) p.catch(() => {});
       } catch (e) {}
@@ -1182,28 +1573,19 @@
     stop() {
       if (!bgm) return;
       try {
+        // currentTime НЕ сбрасываем — сохраняем позицию
         bgm.pause();
-        bgm.currentTime = 0;
       } catch (e) {}
     }
   };
-  // ===== /МУЗЫКА =====
 
-  // Разблокировка аудио на мобильных по первому касанию
   let audioUnlocked = false;
   function unlockAudio() {
     if (audioUnlocked) return;
     audioUnlocked = true;
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
+    if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    // Если уже идёт мини-игра и звук включён — пробуем запустить mp3
-    if (typeof currentMiniGame !== 'undefined' && currentMiniGame && soundEnabled && bgm && bgm.paused) {
-      const p = bgm.play();
-      if (p && p.catch) p.catch(() => {});
-    }
+    if (currentMiniGame && soundEnabled && bgm && bgm.paused) { const p = bgm.play(); if (p && p.catch) p.catch(() => {}); }
   }
   document.addEventListener('pointerdown', unlockAudio);
   document.addEventListener('touchstart', unlockAudio, { passive: true });
@@ -1333,7 +1715,9 @@
 
   function hideAllScenes() {
     [jPlaneScene, jSchoolScene, jStairsScene, jToiletScene, jPoliceScene,
-     jZatseperScene, jGrabScene, jChaseScene, jRoofScene, jVictoryScene].forEach(s => {
+     jZatseperScene, jGrabScene, jChaseScene, jRoofScene, jRoofEscapeScene,
+     jDispatcherScene, jBombScene, jSchoolHideScene, jTirScene, jSimonScene,
+     jRaceScene, jVictoryScene].forEach(s => {
       if (s) s.style.display = 'none';
     });
   }
@@ -1344,16 +1728,22 @@
   function showPanel(which) {
     mainControls.style.display = 'none';
     minigameControls.classList.add('show');
-    trainPanel.classList.toggle('show', which === 'train');
-    chasePanel.classList.toggle('show', which === 'chase');
-    roofPanel.classList.toggle('show', which === 'roof');
+    [trainPanel, chasePanel, roofPanel, escapePanel, dispatcherPanel,
+     bombPanel, tirPanel, simonPanel, racePanel, kickedPanel].forEach(p => {
+      if (p) p.classList.remove('show');
+    });
+    const map = { train: trainPanel, chase: chasePanel, roof: roofPanel, escape: escapePanel,
+      dispatcher: dispatcherPanel, bomb: bombPanel, tir: tirPanel, simon: simonPanel,
+      race: racePanel, kicked: kickedPanel };
+    if (map[which]) map[which].classList.add('show');
   }
   function hidePanel() {
     mainControls.style.display = 'flex';
     minigameControls.classList.remove('show');
-    trainPanel.classList.remove('show');
-    chasePanel.classList.remove('show');
-    roofPanel.classList.remove('show');
+    [trainPanel, chasePanel, roofPanel, escapePanel, dispatcherPanel,
+     bombPanel, tirPanel, simonPanel, racePanel, kickedPanel].forEach(p => {
+      if (p) p.classList.remove('show');
+    });
     music.stop();
   }
 
@@ -1370,10 +1760,10 @@
     journeyRunning = true;
     if (playthroughCount === 0) startSchoolJourney();
     else if (playthroughCount === 1) startFireEnding();
-    else if (wins.grab && wins.chase && wins.roof) startVictoryScreen();
-    else startZatseperIntro();
+    else startNextMiniGame();
   }
 
+  // ==== ШКОЛА ====
   function startSchoolJourney() {
     journeyOverlay.classList.add('active');
     fadeOff();
@@ -1385,6 +1775,8 @@
       showScene(jSchoolScene);
       jVitya.classList.remove('walking');
       setTimeout(() => jVitya.classList.add('walking'), 50);
+      // Запускаем шутку про ГОЛДУ КОЧ ПАНТЕРУ
+      setTimeout(() => startGoldaJoke(), 1200);
     }, 3300);
     setTimeout(fadeOn, 5700);
 
@@ -1428,6 +1820,50 @@
     }, 26600);
   }
 
+  // ==== ШУТКА ПРО ГОЛДУ КОЧ ПАНТЕРУ ====
+  function startGoldaJoke() {
+    goldaBubble.style.display = 'block';
+    setTimeout(() => {
+      // Показываем кнопку «ОТПИНАТЬ»
+      showPanel('kicked');
+      kickGame.active = true;
+      kickGame.kicked = false;
+    }, 1200);
+    // Если не отпинали за 5 сек — исчезает
+    setTimeout(() => {
+      if (!kickGame.kicked) {
+        goldaBubble.style.display = 'none';
+        hidePanel();
+      }
+    }, 5000);
+  }
+
+  function kickVitya() {
+    if (!kickGame.active || kickGame.kicked) return;
+    kickGame.kicked = true;
+    const vityaEl = jVitya;
+    vityaEl.classList.add('kicked');
+    playScreamSound(0.7);
+    // Звёздочки
+    for (let i = 0; i < 6; i++) {
+      const star = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      star.setAttribute('class', 'star-poop');
+      star.textContent = ['💥', '⭐', '💫', '⭐'][i % 4];
+      star.setAttribute('x', 450 + (Math.random() * 100 - 50));
+      star.setAttribute('y', 340 + (Math.random() * 60 - 30));
+      star.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      star.style.setProperty('--dy', (-40 - Math.random() * 40) + 'px');
+      jSchoolScene.appendChild(star);
+      setTimeout(() => star.remove(), 800);
+    }
+    goldaBubble.style.display = 'none';
+    setTimeout(() => {
+      vityaEl.classList.remove('kicked');
+      hidePanel();
+      kickGame.active = false;
+    }, 1500);
+  }
+
   function resetToiletScene() {
     jFriend1Arm.classList.remove('offering');
     jStick.classList.remove('shown', 'taken', 'in-mouth', 'dropped');
@@ -1461,48 +1897,46 @@
       vityaRoot.classList.remove('on-fire');
       journeyRunning = false;
       playthroughCount++;
-      tanProgress = 0;
-      slider.value = 26;
-      updateHeat(26);
+      startNextMiniGame();
     }, 5000);
   }
 
-  function startZatseperIntro() {
-    if (wins.grab && wins.chase && wins.roof) { startVictoryScreen(); return; }
+  // ==== ВЫБОР МИНИ-ИГРЫ ====
+  function startNextMiniGame() {
+    const allWon = wins.grab && wins.chase && wins.roof && wins.escape && wins.dispatcher &&
+                   wins.bomb && wins.tir && wins.simon && wins.race;
+    if (allWon) {
+      startVictoryScreen();
+      return;
+    }
+    const remaining = [];
+    if (!wins.grab) remaining.push('grab');
+    if (!wins.chase) remaining.push('chase');
+    if (!wins.roof) remaining.push('roof');
+    if (!wins.escape) remaining.push('escape');
+    if (!wins.dispatcher) remaining.push('dispatcher');
+    if (!wins.bomb) remaining.push('bomb');
+    if (!wins.tir) remaining.push('tir');
+    if (!wins.simon) remaining.push('simon');
+    if (!wins.race) remaining.push('race');
+
+    const nextGame = remaining[Math.floor(Math.random() * remaining.length)];
+    currentMiniGame = nextGame;
+
     journeyOverlay.classList.add('active');
     fadeOff();
-    showScene(jZatseperScene);
-    if (decisionText) decisionText.style.display = 'none';
-    jRunVitya.classList.remove('running');
-    void jRunVitya.offsetWidth;
-    setTimeout(() => jRunVitya.classList.add('running'), 1500);
-    setTimeout(() => {
-      let nextGame;
-      if (wins.grab && wins.chase) nextGame = 'roof';
-      else if (wins.grab) nextGame = 'chase';
-      else if (wins.chase) nextGame = 'grab';
-      else nextGame = Math.random() < 0.5 ? 'grab' : 'chase';
-
-      const msgs = {
-        grab: '🎲 Витя пытается зацепиться!',
-        chase: '🎲 Витя не успел — бежим от ТБ!',
-        roof: '🎲 Витя полез на крыши вагонов!'
-      };
-      if (decisionText) {
-        decisionText.textContent = msgs[nextGame];
-        decisionText.style.display = 'block';
-      }
-      setTimeout(() => {
-        if (decisionText) decisionText.style.display = 'none';
-        currentMiniGame = nextGame;
-        if (nextGame === 'grab') startGrabGame();
-        else if (nextGame === 'chase') startChaseGame();
-        else startRoofGame();
-      }, 1400);
-    }, 3500);
+    if (nextGame === 'grab') startGrabGame();
+    else if (nextGame === 'chase') startChaseGame();
+    else if (nextGame === 'roof') startRoofGame();
+    else if (nextGame === 'escape') startRoofEscapeGame();
+    else if (nextGame === 'dispatcher') startDispatcherGame();
+    else if (nextGame === 'bomb') startBombGame();
+    else if (nextGame === 'tir') startTirGame();
+    else if (nextGame === 'simon') startSimonGame();
+    else if (nextGame === 'race') startRaceGame();
   }
 
-  // ==== GRAB MINI-GAME ====
+  // ==== GRAB ====
   function startGrabGame() {
     showScene(jGrabScene);
     grabResult.style.display = 'none';
@@ -1521,7 +1955,6 @@
 
   function grabLoop() {
     if (!grabGame.active) return;
-
     if (grabGame.keys.up) grabGame.speed = Math.min(120, grabGame.speed + 2);
     else if (grabGame.keys.down) grabGame.speed = Math.max(0, grabGame.speed - 2);
     else grabGame.speed = Math.max(0, grabGame.speed - 0.4);
@@ -1532,12 +1965,8 @@
       if (grabGame.stallTimer > 2.5) { endGrabGame(false, 'stalled'); return; }
     } else grabGame.stallTimer = 0;
 
-    if (grabGame.speed >= 40 && grabGame.speed <= 70) {
-      grabGame.progress = Math.min(100, grabGame.progress + 1.2);
-    }
-
+    if (grabGame.speed >= 40 && grabGame.speed <= 70) grabGame.progress = Math.min(100, grabGame.progress + 1.2);
     updateGrabUI();
-
     if (grabGame.progress >= 100) { endGrabGame(true); return; }
     setTimeout(grabLoop, 100);
   }
@@ -1547,12 +1976,10 @@
     grabSpeedFill.setAttribute('width', pct * 3.4 + 'px');
     grabSpeedLabel.textContent = Math.round(grabGame.speed) + ' км/ч';
     grabProgress.setAttribute('width', grabGame.progress * 3.4 + 'px');
-
     if (grabGame.speed > 95) grabSpeedFill.setAttribute('fill', '#ff1744');
     else if (grabGame.speed > 70) grabSpeedFill.setAttribute('fill', '#ff9800');
     else if (grabGame.speed < 30) grabSpeedFill.setAttribute('fill', '#ff9800');
     else grabSpeedFill.setAttribute('fill', '#4caf50');
-
     grabBg.classList.remove('fast', 'slow');
     if (grabGame.speed > 80) grabBg.classList.add('fast');
     else if (grabGame.speed < 30) grabBg.classList.add('slow');
@@ -1560,9 +1987,7 @@
 
   function endGrabGame(success, reason) {
     grabGame.active = false;
-    grabGame.keys.up = false;
-    grabGame.keys.down = false;
-
+    grabGame.keys.up = false; grabGame.keys.down = false;
     if (success) {
       grabResult.style.display = 'block';
       grabResultText.textContent = '✅ ПРИБЫЛИ НА СТАНЦИЮ!';
@@ -1572,14 +1997,10 @@
       setTimeout(() => {
         grabResult.style.display = 'none';
         hidePanel();
-        journeyOverlay.classList.remove('active');
-        hideAllScenes();
         currentMiniGame = null;
-        journeyRunning = false;
-        playthroughCount++;
-        tanProgress = 0;
-        slider.value = 26;
-        updateHeat(26);
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
       }, 3000);
     } else {
       if (reason === 'blown') {
@@ -1605,13 +2026,9 @@
     showScene(jChaseScene);
     chaseResult.style.display = 'none';
     chaseGame.active = true;
-    chaseGame.vityaY = 370;
-    chaseGame.vityaVy = 0;
-    chaseGame.dist = 100;
-    chaseGame.progress = 0;
-    chaseGame.obstacles = [];
-    chaseGame.time = 0;
-    chaseGame.lastSpawn = 0;
+    chaseGame.vityaY = 370; chaseGame.vityaVy = 0;
+    chaseGame.dist = 100; chaseGame.progress = 0;
+    chaseGame.obstacles = []; chaseGame.time = 0; chaseGame.lastSpawn = 0;
     chaseObstacles.innerHTML = '';
     chaseVitya.setAttribute('transform', 'translate(500, 370)');
     chaseBg.classList.remove('fast', 'slow');
@@ -1628,7 +2045,6 @@
 
   function chaseLoop() {
     if (!chaseGame.active) return;
-
     chaseGame.vityaVy += 0.9;
     chaseGame.vityaY += chaseGame.vityaVy;
     if (chaseGame.vityaY > 370) { chaseGame.vityaY = 370; chaseGame.vityaVy = 0; }
@@ -1641,7 +2057,6 @@
       chaseGame.obstacles.push({ x: 920, type, hit: false });
       chaseGame.lastSpawn = chaseGame.time + Math.random() * 0.6;
     }
-
     chaseGame.obstacles.forEach(o => { o.x -= 9; });
     chaseGame.obstacles = chaseGame.obstacles.filter(o => o.x > -60);
 
@@ -1675,7 +2090,6 @@
 
     if (chaseGame.dist <= 0) { endChaseGame(false); return; }
     if (chaseGame.progress >= 100) { endChaseGame(true); return; }
-
     setTimeout(chaseLoop, 33);
   }
 
@@ -1696,14 +2110,10 @@
       setTimeout(() => {
         chaseResult.style.display = 'none';
         hidePanel();
-        journeyOverlay.classList.remove('active');
-        hideAllScenes();
         currentMiniGame = null;
-        journeyRunning = false;
-        playthroughCount++;
-        tanProgress = 0;
-        slider.value = 26;
-        updateHeat(26);
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
       }, 3000);
     } else {
       chaseResultText.textContent = '🚔 ПОЙМАЛИ!';
@@ -1725,11 +2135,9 @@
     roofGame.vy = 0;
     roofGame.progress = 0;
     roofGame.jumping = false;
-
     for (let i = 0; i < 6; i++) {
       roofGame.platforms.push({ x: 200 + i * 150, y: 320, width: 100, passed: i === 0 });
     }
-
     renderRoofPlatforms();
     roofVitya.setAttribute('transform', 'translate(250, 320)');
     roofProgress.setAttribute('width', '0px');
@@ -1755,17 +2163,14 @@
 
   function roofLoop() {
     if (!roofGame.active) return;
-
     if (roofGame.jumping) {
       roofGame.vy += 0.8;
       roofGame.vityaY += roofGame.vy;
       roofGame.vityaX += 5;
-
       if (roofGame.vityaY >= 320) {
         roofGame.vityaY = 320;
         roofGame.vy = 0;
         roofGame.jumping = false;
-
         const vityaLeft = roofGame.vityaX - 20;
         const vityaRight = roofGame.vityaX + 20;
         let landed = false;
@@ -1777,18 +2182,13 @@
             landed = true;
           }
         });
-
         if (!landed) { endRoofGame(false); return; }
-
         roofGame.progress = (roofGame.currentPlatform / (roofGame.platforms.length - 1)) * 100;
       }
     }
-
     roofVitya.setAttribute('transform', `translate(${roofGame.vityaX}, ${roofGame.vityaY})`);
     roofProgress.setAttribute('width', (roofGame.progress * 2.6) + 'px');
-
     if (roofGame.progress >= 100) { endRoofGame(true); return; }
-
     setTimeout(roofLoop, 33);
   }
 
@@ -1803,14 +2203,10 @@
       setTimeout(() => {
         roofResult.style.display = 'none';
         hidePanel();
-        journeyOverlay.classList.remove('active');
-        hideAllScenes();
         currentMiniGame = null;
-        journeyRunning = false;
-        playthroughCount++;
-        tanProgress = 0;
-        slider.value = 26;
-        updateHeat(26);
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
       }, 3000);
     } else {
       roofResultText.textContent = '💥 УПАЛ С КРЫШИ!';
@@ -1820,29 +2216,601 @@
     }
   }
 
+  // ==== ПОБЕГ ПО КРЫШАМ ====
+  function startRoofEscapeGame() {
+    showScene(jRoofEscapeScene);
+    escapeResult.style.display = 'none';
+    escapeGame.active = true;
+    escapeGame.vityaY = 360;
+    escapeGame.vityaVy = 0;
+    escapeGame.vityaX = 120;
+    escapeGame.progress = 0;
+    escapeGame.platforms = [];
+    escapeGame.time = 0;
+    escapeGame.lastSpawn = 0;
+    escapeGame.jumping = false;
+    for (let i = 0; i < 8; i++) {
+      escapeGame.platforms.push({ x: 200 + i * 150, y: 360, width: 100, passed: i === 0 });
+    }
+    renderEscapePlatforms();
+    escapeVitya.setAttribute('transform', 'translate(120, 360)');
+    escapeTB.setAttribute('transform', 'translate(60, 360)');
+    escapeProgress.setAttribute('width', '0px');
+    showPanel('escape');
+    music.start();
+    escapeLoop();
+  }
+
+  function renderEscapePlatforms() {
+    let html = '';
+    escapeGame.platforms.forEach(p => {
+      html += `<rect x="${p.x}" y="${p.y}" width="${p.width}" height="20" fill="#455a64" stroke="#263238" stroke-width="2" rx="2" />`;
+      html += `<rect x="${p.x}" y="${p.y - 5}" width="${p.width}" height="5" fill="#607d8b" rx="1" />`;
+    });
+    escapePlatforms.innerHTML = html;
+  }
+
+  function escapeJump() {
+    if (!escapeGame.active || escapeGame.jumping) return;
+    escapeGame.jumping = true;
+    escapeGame.vityaVy = -15;
+  }
+
+  function escapeLoop() {
+    if (!escapeGame.active) return;
+    if (escapeGame.jumping) {
+      escapeGame.vityaVy += 0.8;
+      escapeGame.vityaY += escapeGame.vityaVy;
+      escapeGame.vityaX += 6;
+      if (escapeGame.vityaY >= 360) {
+        escapeGame.vityaY = 360;
+        escapeGame.vityaVy = 0;
+        escapeGame.jumping = false;
+        const vityaLeft = escapeGame.vityaX - 20;
+        const vityaRight = escapeGame.vityaX + 20;
+        let landed = false;
+        escapeGame.platforms.forEach((p, idx) => {
+          if (!p.passed && vityaRight > p.x && vityaLeft < p.x + p.width) {
+            p.passed = true;
+            escapeGame.currentPlatform = idx;
+            escapeGame.vityaX = p.x + p.width / 2;
+            landed = true;
+          }
+        });
+        if (!landed) { endEscapeGame(false); return; }
+        escapeGame.progress = (escapeGame.currentPlatform / (escapeGame.platforms.length - 1)) * 100;
+      }
+    }
+    if (!escapeGame.jumping && escapeGame.progress < 100) {
+      const tbTargetX = Math.max(60, escapeGame.vityaX - 60 - escapeGame.progress * 0.5);
+      escapeTB.setAttribute('transform', `translate(${tbTargetX}, 360)`);
+    }
+    escapeVitya.setAttribute('transform', `translate(${escapeGame.vityaX}, ${escapeGame.vityaY})`);
+    escapeProgress.setAttribute('width', (escapeGame.progress * 2.6) + 'px');
+    if (escapeGame.progress >= 100) { endEscapeGame(true); return; }
+    setTimeout(escapeLoop, 33);
+  }
+
+  function endEscapeGame(success) {
+    escapeGame.active = false;
+    escapeResult.style.display = 'block';
+    if (success) {
+      escapeResultText.textContent = '🏆 УБЕЖАЛ ПО КРЫШАМ!';
+      escapeResultText.setAttribute('fill', '#4caf50');
+      escapeResultHint.textContent = 'Витя перепрыгнул все вагоны и скрылся от ТБшников…';
+      wins.escape = true;
+      setTimeout(() => {
+        escapeResult.style.display = 'none';
+        hidePanel();
+        currentMiniGame = null;
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
+      }, 3000);
+    } else {
+      escapeResultText.textContent = '💥 УПАЛ С КРЫШИ!';
+      escapeResultText.setAttribute('fill', '#ff5252');
+      escapeResultHint.textContent = 'Попробуй ещё раз…';
+      setTimeout(() => { escapeResult.style.display = 'none'; startRoofEscapeGame(); }, 2500);
+    }
+  }
+
+  // ==== ДИСПЕТЧЕР ====
+  function startDispatcherGame() {
+    showScene(jDispatcherScene);
+    dispatcherResult.style.display = 'none';
+    dispatcherGame.active = true;
+    dispatcherGame.trainX = 100;
+    dispatcherGame.trainY = 360;
+    dispatcherGame.speed = 4;
+    dispatcherGame.progress = 0;
+    dispatcherGame.switches = [];
+    dispatcherGame.currentSwitch = 0;
+    dispatcherGame.correct = 0;
+    dispatcherGame.wrong = 0;
+    dispatcherGame.time = 0;
+    for (let i = 0; i < 4; i++) {
+      dispatcherGame.switches.push({ x: 300 + i * 200, y: 360, correct: Math.random() < 0.5 ? 'left' : 'right', passed: false });
+    }
+    renderDispatcherSwitches();
+    dispatcherTrain.setAttribute('transform', 'translate(100, 360)');
+    dispatcherPath.textContent = '?';
+    showPanel('dispatcher');
+    music.start();
+    dispatcherLoop();
+  }
+
+  function renderDispatcherSwitches() {
+    let html = '';
+    dispatcherGame.switches.forEach((s, idx) => {
+      const color = s.passed ? '#4caf50' : '#ffeb3b';
+      html += `<g transform="translate(${s.x}, ${s.y})">`;
+      html += `<circle cx="0" cy="0" r="12" fill="${color}" stroke="#1c2529" stroke-width="2" />`;
+      html += `<text x="0" y="5" text-anchor="middle" font-size="12" font-weight="900" fill="#1c2529">${idx + 1}</text>`;
+      html += `<path d="M -18,-10 L 18,-10" stroke="${color}" stroke-width="3" opacity="0.7" />`;
+      html += `</g>`;
+    });
+    dispatcherSwitches.innerHTML = html;
+  }
+
+  function dispatcherChoose(direction) {
+    if (!dispatcherGame.active) return;
+    const next = dispatcherGame.switches.find(s => !s.passed);
+    if (!next) return;
+    if (direction === next.correct) {
+      next.passed = true;
+      dispatcherGame.correct++;
+      dispatcherPath.textContent = '✅';
+      dispatcherPath.setAttribute('fill', '#4caf50');
+      renderDispatcherSwitches();
+    } else {
+      dispatcherGame.wrong++;
+      dispatcherPath.textContent = '❌';
+      dispatcherPath.setAttribute('fill', '#ff5252');
+      dispatcherGame.progress = Math.max(0, dispatcherGame.progress - 20);
+      setTimeout(() => { if (dispatcherGame.active) { dispatcherPath.textContent = '?'; dispatcherPath.setAttribute('fill', '#ffeb3b'); } }, 800);
+    }
+  }
+
+  function dispatcherLoop() {
+    if (!dispatcherGame.active) return;
+    dispatcherGame.time += 0.033;
+    dispatcherGame.trainX += dispatcherGame.speed;
+    dispatcherTrain.setAttribute('transform', `translate(${dispatcherGame.trainX}, ${dispatcherGame.trainY})`);
+    if (dispatcherGame.trainX > 800) {
+      if (dispatcherGame.switches.every(s => s.passed)) endDispatcherGame(true);
+      else endDispatcherGame(false);
+      return;
+    }
+    dispatcherGame.progress = Math.min(100, (dispatcherGame.trainX - 100) / 7);
+    setTimeout(dispatcherLoop, 33);
+  }
+
+  function endDispatcherGame(success) {
+    dispatcherGame.active = false;
+    dispatcherResult.style.display = 'block';
+    if (success) {
+      dispatcherResultText.textContent = '🚂 ПОЕЗД ДОЕХАЛ!';
+      dispatcherResultText.setAttribute('fill', '#4caf50');
+      dispatcherResultHint.textContent = 'Диспетчер справился — все стрелки переключены верно…';
+      wins.dispatcher = true;
+      setTimeout(() => {
+        dispatcherResult.style.display = 'none';
+        hidePanel();
+        currentMiniGame = null;
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
+      }, 3000);
+    } else {
+      dispatcherResultText.textContent = '💥 КРУШЕНИЕ!';
+      dispatcherResultText.setAttribute('fill', '#ff5252');
+      dispatcherResultHint.textContent = 'Не все стрелки были переключены. Попробуй ещё раз…';
+      setTimeout(() => { dispatcherResult.style.display = 'none'; startDispatcherGame(); }, 2500);
+    }
+  }
+
+  // ==== БОМБОУБЕЖИЩЕ ====
+  function startBombGame() {
+    showScene(jBombScene);
+    bombEscapeGroup.style.display = 'none';
+    bombGame.active = true;
+    bombGame.stage = 'shelter';
+    bombGame.chopLooking = false;
+    bombGame.hideProgress = 0;
+    bombText.textContent = 'Сидим в убежище…';
+    bombRedLamp.setAttribute('fill', '#444');
+    bombRedLamp.classList.remove('flash-red');
+    bombVityaRun.setAttribute('transform', 'translate(150, 340)');
+    showPanel('bomb');
+    music.start();
+    $('bombShuherBtn').disabled = false;
+
+    clearTimeout(bombGame.chopTimer);
+    clearInterval(bombGame.escapeTimer);
+    clearInterval(bombGame.hideTimer);
+
+    bombGame.chopTimer = setTimeout(() => {
+      if (!bombGame.active) return;
+      bombRedLamp.setAttribute('fill', '#ff1744');
+      bombRedLamp.classList.add('flash-red');
+      bombText.textContent = '⚠️ ЧОПы у входа! Жми ШУХЕР!';
+      bombGame.chopTimer = setTimeout(() => {
+        if (bombGame.active && bombGame.stage === 'shelter') {
+          bombRedLamp.classList.remove('flash-red');
+          bombRedLamp.setAttribute('fill', '#444');
+          bombText.textContent = '💥 Витя не успел крикнуть… ЧОПы вошли!';
+          setTimeout(startHideStage, 1500);
+        }
+      }, 2500);
+    }, 3000 + Math.random() * 2000);
+  }
+
+  function pressShuher() {
+    if (!bombGame.active || bombGame.stage !== 'shelter') return;
+    $('bombShuherBtn').disabled = true;
+    clearTimeout(bombGame.chopTimer);
+    bombRedLamp.classList.remove('flash-red');
+    bombRedLamp.setAttribute('fill', '#444');
+    bombGame.stage = 'escape';
+    bombEscapeGroup.style.display = 'block';
+    let x = 150;
+    bombGame.escapeTimer = setInterval(() => {
+      x += 6;
+      bombVityaRun.setAttribute('transform', `translate(${x}, 340)`);
+      if (x > 760) {
+        clearInterval(bombGame.escapeTimer);
+        setTimeout(startHideStage, 1200);
+      }
+    }, 30);
+  }
+
+  function startHideStage() {
+    bombGame.stage = 'schoolHide';
+    showScene(jSchoolHideScene);
+    hideResult.style.display = 'none';
+    hideText.textContent = 'На следующий день. ЧОПы патрулируют школу…';
+    bombGame.hideProgress = 0;
+    bombGame.chopLooking = false;
+    hideChop.setAttribute('transform', 'translate(700, 340)');
+    hideVitya.setAttribute('transform', 'translate(250, 340)');
+    clearInterval(bombGame.hideTimer);
+    bombGame.hideTimer = setInterval(() => {
+      if (!bombGame.active || bombGame.stage !== 'schoolHide') return;
+      bombGame.chopLooking = !bombGame.chopLooking;
+      if (bombGame.chopLooking) {
+        hideChop.setAttribute('transform', 'translate(250, 340)');
+        hideText.textContent = '👀 ЧОП смотрит! Жми ПРЯТАТЬСЯ!';
+        setTimeout(() => {
+          if (bombGame.active && bombGame.stage === 'schoolHide' && bombGame.chopLooking) {
+            hideText.textContent = '💥 Витю заметили!';
+            bombGame.chopLooking = false;
+            setTimeout(() => {
+              if (bombGame.active && bombGame.stage === 'schoolHide') {
+                startHideStage();
+              }
+            }, 1500);
+          }
+        }, 1200);
+      } else {
+        hideChop.setAttribute('transform', 'translate(700, 340)');
+        hideText.textContent = 'ЧОП отвернулся…';
+      }
+    }, 2200);
+  }
+
+  function pressHide() {
+    if (!bombGame.active || bombGame.stage !== 'schoolHide') return;
+    if (bombGame.chopLooking) {
+      bombGame.chopLooking = false;
+      hideChop.setAttribute('transform', 'translate(700, 340)');
+      hideText.textContent = '✅ Спрятался! Продолжай…';
+      bombGame.hideProgress++;
+      if (bombGame.hideProgress >= 3) {
+        bombGame.stage = 'win';
+        clearInterval(bombGame.hideTimer);
+        hideText.textContent = '🏆 Витя пережил день и ушёл домой!';
+        hideVitya.setAttribute('transform', 'translate(800, 340)');
+        wins.bomb = true;
+        hideResult.style.display = 'block';
+        hideResultText.textContent = '🏆 УБЕЖАЛ ОТ ЧОПОВ!';
+        hideResultText.setAttribute('fill', '#4caf50');
+        hideResultHint.textContent = 'Витя спрятался от ЧОПов и пережил день…';
+        setTimeout(() => {
+          hideResult.style.display = 'none';
+          hidePanel();
+          bombGame.active = false;
+          currentMiniGame = null;
+          hideAllScenes();
+          fadeOff();
+          startNextMiniGame();
+        }, 3000);
+      }
+    }
+  }
+
+  // ==== ТИР ====
+  function startTirGame() {
+    showScene(jTirScene);
+    tirResult.style.display = 'none';
+    tirGame.active = true;
+    tirGame.score = 0;
+    tirGame.timeLeft = 10;
+    tirGame.targets = [];
+    tirTargets.innerHTML = '';
+    tirScore.textContent = 'Очки: 0 · Осталось: 10 сек';
+    showPanel('tir');
+    music.start();
+
+    // Спавним мишени каждые 800мс
+    tirGame.timer = setInterval(spawnTirTarget, 800);
+    // Обратный отсчёт
+    tirGame.countdown = setInterval(() => {
+      tirGame.timeLeft--;
+      tirScore.textContent = `Очки: ${tirGame.score} · Осталось: ${tirGame.timeLeft} сек`;
+      if (tirGame.timeLeft <= 0) endTirGame();
+    }, 1000);
+    spawnTirTarget();
+  }
+
+  function spawnTirTarget() {
+    if (!tirGame.active) return;
+    const x = 80 + Math.random() * 740;
+    const y = 120 + Math.random() * 280;
+    const size = 30 + Math.random() * 20;
+    const target = { x, y, size, alive: true };
+    tirGame.targets.push(target);
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', y);
+    circle.setAttribute('r', size / 2);
+    circle.setAttribute('fill', '#ffca28');
+    circle.setAttribute('stroke', '#d84315');
+    circle.setAttribute('stroke-width', '4');
+    circle.style.cursor = 'pointer';
+    circle.addEventListener('click', () => {
+      if (!target.alive || !tirGame.active) return;
+      target.alive = false;
+      tirGame.score += 10;
+      tirScore.textContent = `Очки: ${tirGame.score} · Осталось: ${tirGame.timeLeft} сек`;
+      circle.remove();
+      // Звук выстрела
+      if (soundEnabled && audioCtx) {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'square'; o.frequency.value = 800;
+        g.gain.value = 0.1;
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.05);
+      }
+    });
+    tirTargets.appendChild(circle);
+
+    // Автоудаление через 1.5 сек
+    setTimeout(() => {
+      if (target.alive && tirGame.active) {
+        target.alive = false;
+        circle.remove();
+      }
+    }, 1500);
+  }
+
+  function endTirGame() {
+    tirGame.active = false;
+    clearInterval(tirGame.timer);
+    clearInterval(tirGame.countdown);
+    tirTargets.innerHTML = '';
+    const win = tirGame.score >= 50;
+    if (win) {
+      tirResult.style.display = 'block';
+      tirResultText.textContent = '🎯 ОТЛИЧНЫЙ ВЫСТРЕЛ!';
+      tirResultText.setAttribute('fill', '#4caf50');
+      tirResultHint.textContent = `Очки: ${tirGame.score} — Витя доволен…`;
+      wins.tir = true;
+      setTimeout(() => {
+        tirResult.style.display = 'none';
+        hidePanel();
+        currentMiniGame = null;
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
+      }, 3000);
+    } else {
+      tirResult.style.display = 'block';
+      tirResultText.textContent = '💥 ПРОМАХ!';
+      tirResultText.setAttribute('fill', '#ff5252');
+      tirResultHint.textContent = `Очки: ${tirGame.score}. Нужно минимум 50. Попробуй ещё раз…`;
+      setTimeout(() => { tirResult.style.display = 'none'; startTirGame(); }, 2500);
+    }
+  }
+
+  // ==== СИМОН ====
+  function startSimonGame() {
+    showScene(jSimonScene);
+    simonResult.style.display = 'none';
+    simonGame.active = true;
+    simonGame.sequence = [];
+    simonGame.playerIndex = 0;
+    simonGame.level = 1;
+    simonInfo.textContent = 'Уровень 1 — запомни последовательность';
+    showPanel('simon');
+    music.start();
+    setTimeout(nextSimonLevel, 800);
+  }
+
+  function nextSimonLevel() {
+    simonGame.sequence = [];
+    for (let i = 0; i < simonGame.level + 2; i++) {
+      simonGame.sequence.push(Math.floor(Math.random() * 4));
+    }
+    simonGame.playerIndex = 0;
+    simonInfo.textContent = `Уровень ${simonGame.level} — запомни последовательность`;
+    // Воспроизводим последовательность с подсветкой
+    let i = 0;
+    const playSeq = () => {
+      if (i >= simonGame.sequence.length) {
+        simonInfo.textContent = `Уровень ${simonGame.level} — повтори!`;
+        return;
+      }
+      const idx = simonGame.sequence[i];
+      const btn = [simonBtn0, simonBtn1, simonBtn2, simonBtn3][idx];
+      const orig = btn.getAttribute('fill');
+      btn.setAttribute('fill', '#ffffff');
+      setTimeout(() => btn.setAttribute('fill', orig), 300);
+      i++;
+      setTimeout(playSeq, 550);
+    };
+    playSeq();
+  }
+
+  function simonClick(idx) {
+    if (!simonGame.active) return;
+    const btn = [simonBtn0, simonBtn1, simonBtn2, simonBtn3][idx];
+    const orig = btn.getAttribute('fill');
+    btn.setAttribute('fill', '#ffffff');
+    setTimeout(() => btn.setAttribute('fill', orig), 200);
+
+    if (simonGame.sequence[simonGame.playerIndex] === idx) {
+      simonGame.playerIndex++;
+      if (simonGame.playerIndex >= simonGame.sequence.length) {
+        // Уровень пройден
+        simonGame.level++;
+        if (simonGame.level > 4) {
+          endSimonGame(true);
+          return;
+        }
+        simonInfo.textContent = `Уровень ${simonGame.level} — запомни новую последовательность`;
+        setTimeout(nextSimonLevel, 800);
+      }
+    } else {
+      endSimonGame(false);
+    }
+  }
+
+  function endSimonGame(success) {
+    simonGame.active = false;
+    simonResult.style.display = 'block';
+    if (success) {
+      simonResultText.textContent = '🧩 ВСЕ УРОВНИ ПРОЙДЕНЫ!';
+      simonResultText.setAttribute('fill', '#4caf50');
+      simonResultHint.textContent = 'Витя запомнил всё до последнего сигнала…';
+      wins.simon = true;
+      setTimeout(() => {
+        simonResult.style.display = 'none';
+        hidePanel();
+        currentMiniGame = null;
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
+      }, 3000);
+    } else {
+      simonResultText.textContent = '❌ ОШИБКА!';
+      simonResultText.setAttribute('fill', '#ff5252');
+      simonResultHint.textContent = 'Последовательность не совпала. Попробуй ещё раз…';
+      setTimeout(() => { simonResult.style.display = 'none'; startSimonGame(); }, 2500);
+    }
+  }
+
+  // ==== ГОНКА НА ТАПКАХ ====
+  function startRaceGame() {
+    showScene(jRaceScene);
+    raceResult.style.display = 'none';
+    raceGame.active = true;
+    raceGame.playerX = 100;
+    raceGame.oppX = 100;
+    raceGame.oppSpeed = 4 + Math.random() * 2;
+    raceInfo.textContent = 'Жми «ТАПОК» быстро! Первый до финиша (x=760) — победа.';
+    racePlayer.setAttribute('transform', 'translate(100, 160)');
+    raceOpponent.setAttribute('transform', 'translate(100, 250)');
+    showPanel('race');
+    music.start();
+    // Соперник бежит
+    raceGame.timer = setInterval(() => {
+      if (!raceGame.active) return;
+      raceGame.oppX += raceGame.oppSpeed;
+      raceOpponent.setAttribute('transform', `translate(${raceGame.oppX}, 250)`);
+      if (raceGame.oppX >= 760) {
+        endRaceGame(false);
+      }
+    }, 50);
+  }
+
+  function raceTap() {
+    if (!raceGame.active) return;
+    raceGame.playerX += 15;
+    racePlayer.setAttribute('transform', `translate(${raceGame.playerX}, 160)`);
+    if (raceGame.playerX >= 760) {
+      endRaceGame(true);
+    }
+  }
+
+  function endRaceGame(success) {
+    raceGame.active = false;
+    clearInterval(raceGame.timer);
+    raceResult.style.display = 'block';
+    if (success) {
+      raceResultText.textContent = '🏁 ПОБЕДА В ГОНКЕ!';
+      raceResultText.setAttribute('fill', '#4caf50');
+      raceResultHint.textContent = 'Витя обогнал соперника на тапках…';
+      wins.race = true;
+      setTimeout(() => {
+        raceResult.style.display = 'none';
+        hidePanel();
+        currentMiniGame = null;
+        hideAllScenes();
+        fadeOff();
+        startNextMiniGame();
+      }, 3000);
+    } else {
+      raceResultText.textContent = '🏁 ПРОИГРАЛ!';
+      raceResultText.setAttribute('fill', '#ff5252');
+      raceResultHint.textContent = 'Соперник оказался быстрее. Попробуй ещё раз…';
+      setTimeout(() => { raceResult.style.display = 'none'; startRaceGame(); }, 2500);
+    }
+  }
+
+  // ==== ПОБЕДА + МЕНЮ ====
   function startVictoryScreen() {
     music.stop();
     journeyOverlay.classList.add('active');
     fadeOff();
     showScene(jVictoryScene);
-    jVictoryScene.addEventListener('click', resetAll);
-    setTimeout(() => { if (journeyRunning) resetAll(); }, 8000);
+    victoryMenu.classList.add('show');
+  }
+
+  function startGameFromMenu(game) {
+    victoryMenu.classList.remove('show');
+    currentMiniGame = game;
+    journeyOverlay.classList.add('active');
+    fadeOff();
+    if (game === 'grab') startGrabGame();
+    else if (game === 'chase') startChaseGame();
+    else if (game === 'roof') startRoofGame();
+    else if (game === 'escape') startRoofEscapeGame();
+    else if (game === 'dispatcher') startDispatcherGame();
+    else if (game === 'bomb') startBombGame();
+    else if (game === 'tir') startTirGame();
+    else if (game === 'simon') startSimonGame();
+    else if (game === 'race') startRaceGame();
+    else if (game === 'restart') resetAll();
   }
 
   function resetAll() {
     music.stop();
+    victoryMenu.classList.remove('show');
     journeyOverlay.classList.remove('active');
     hideAllScenes();
     fadeOff();
     hidePanel();
     playthroughCount = 0;
-    wins = { grab: false, chase: false, roof: false };
+    wins = { grab: false, chase: false, roof: false, escape: false, dispatcher: false, bomb: false, tir: false, simon: false, race: false };
     tanProgress = 0;
     currentMiniGame = null;
     journeyRunning = false;
     slider.value = 26;
     updateHeat(26);
-    jVictoryScene.removeEventListener('click', resetAll);
   }
 
   // ==== КЛАВИАТУРА ====
@@ -1854,6 +2822,13 @@
       if (e.code === 'Space') { chaseJump(); e.preventDefault(); }
     } else if (currentMiniGame === 'roof') {
       if (e.code === 'Space') { roofJump(); e.preventDefault(); }
+    } else if (currentMiniGame === 'escape') {
+      if (e.code === 'Space') { escapeJump(); e.preventDefault(); }
+    } else if (currentMiniGame === 'dispatcher') {
+      if (e.key === 'ArrowLeft') { dispatcherChoose('left'); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { dispatcherChoose('right'); e.preventDefault(); }
+    } else if (currentMiniGame === 'race') {
+      if (e.code === 'Space') { raceTap(); e.preventDefault(); }
     }
   });
   document.addEventListener('keyup', e => {
@@ -1865,7 +2840,6 @@
   function bindSpeedButton(btn, key, deltaOnTap) {
     let holdTimer = null;
     let longHold = false;
-
     const startHold = () => {
       if (!grabGame.active) return;
       grabGame.keys[key] = true;
@@ -1877,7 +2851,6 @@
       grabGame.keys[key] = false;
       clearTimeout(holdTimer);
     };
-
     btn.addEventListener('pointerdown', startHold);
     btn.addEventListener('pointerup', endHold);
     btn.addEventListener('pointerleave', endHold);
@@ -1885,7 +2858,6 @@
     btn.addEventListener('touchstart', startHold, { passive: true });
     btn.addEventListener('touchend', endHold, { passive: true });
     btn.addEventListener('touchcancel', endHold, { passive: true });
-
     btn.addEventListener('click', () => {
       if (!grabGame.active) return;
       if (longHold) { longHold = false; return; }
@@ -1899,6 +2871,40 @@
 
   $('jumpBtn').addEventListener('click', () => { chaseJump(); });
   $('roofJumpBtn').addEventListener('click', () => { roofJump(); });
+  $('escapeJumpBtn').addEventListener('click', () => { escapeJump(); });
+  $('dispatcherLeftBtn').addEventListener('click', () => { dispatcherChoose('left'); });
+  $('dispatcherRightBtn').addEventListener('click', () => { dispatcherChoose('right'); });
+
+  // Бомбоубежище
+  $('bombShuherBtn').addEventListener('click', pressShuher);
+  $('bombHideBtn').addEventListener('click', pressHide);
+
+  // Тир
+  $('tirStartBtn').addEventListener('click', () => {
+    if (!tirGame.active) startTirGame();
+  });
+
+  // Симон
+  $('simonStartBtn').addEventListener('click', () => {
+    if (!simonGame.active) startSimonGame();
+  });
+  simonBtn0.addEventListener('click', () => simonClick(0));
+  simonBtn1.addEventListener('click', () => simonClick(1));
+  simonBtn2.addEventListener('click', () => simonClick(2));
+  simonBtn3.addEventListener('click', () => simonClick(3));
+
+  // Гонка
+  $('raceTapBtn').addEventListener('click', raceTap);
+
+  // Кнопка «ОТПИНАТЬ» в школе
+  kickBtn.addEventListener('click', kickVitya);
+
+  // Меню выбора
+  victoryMenu.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-game]');
+    if (!btn) return;
+    startGameFromMenu(btn.dataset.game);
+  });
 
   // ==== ОСНОВНЫЕ СЛУШАТЕЛИ ====
   slider.addEventListener('input', e => updateHeat(Number(e.target.value)));
