@@ -1,7 +1,7 @@
 // ===== ROOF + ESCAPE + DISPATCHER =====
 
 const roofGame = { active: false, platforms: [], currentPlatform: 0, vityaX: 250, vityaY: 320, vy: 0, progress: 0, jumping: false };
-const escapeGame = { active: false, vityaY: 360, vityaVy: 0, vityaX: 120, progress: 0, platforms: [], time: 0, lastSpawn: 0, jumping: false };
+const escapeGame = { active: false, vityaY: 360, vityaVy: 0, vityaX: 250, progress: 0, platforms: [], time: 0, lastSpawn: 0, jumping: false };
 const dispatcherGame = { active: false, trainX: 100, trainY: 360, speed: 4, progress: 0, switches: [], currentSwitch: 0, correct: 0, wrong: 0, time: 0 };
 
 function startRoofGame() {
@@ -68,15 +68,16 @@ function endRoofGame(success) {
   }
 }
 
+// ===== ПОБЕГ ПО КРЫШАМ (исправлено) =====
 function startRoofEscapeGame() {
   showScene(jRoofEscapeScene);
   escapeResult.style.display = 'none';
   escapeGame.active = true;
-  escapeGame.vityaY = 360; escapeGame.vityaVy = 0; escapeGame.vityaX = 120;
+  escapeGame.vityaY = 360; escapeGame.vityaVy = 0; escapeGame.vityaX = 250;  // старт на 1-й крыше
   escapeGame.progress = 0; escapeGame.platforms = []; escapeGame.jumping = false;
   for (let i = 0; i < 8; i++) escapeGame.platforms.push({ x: 200 + i * 150, y: 360, width: 100, passed: i === 0 });
   renderEscapePlatforms();
-  escapeVitya.setAttribute('transform', 'translate(120, 360)');
+  escapeVitya.setAttribute('transform', 'translate(250, 360)');
   escapeTB.setAttribute('transform', 'translate(60, 360)');
   escapeProgress.setAttribute('width', '0px');
   showPanel('escape');
@@ -93,12 +94,12 @@ function renderEscapePlatforms() {
 }
 function escapeJump() {
   if (!escapeGame.active || escapeGame.jumping) return;
-  escapeGame.jumping = true; escapeGame.vityaVy = -15;
+  escapeGame.jumping = true; escapeGame.vityaVy = -14;   // было -15 → слишком далеко
 }
 function escapeLoop() {
   if (!escapeGame.active) return;
   if (escapeGame.jumping) {
-    escapeGame.vityaVy += 0.8; escapeGame.vityaY += escapeGame.vityaVy; escapeGame.vityaX += 6;
+    escapeGame.vityaVy += 0.8; escapeGame.vityaY += escapeGame.vityaVy; escapeGame.vityaX += 5;  // было 6 → 222px вместо 170px
     if (escapeGame.vityaY >= 360) {
       escapeGame.vityaY = 360; escapeGame.vityaVy = 0; escapeGame.jumping = false;
       const vl = escapeGame.vityaX - 20, vr = escapeGame.vityaX + 20;
@@ -136,6 +137,7 @@ function endEscapeGame(success) {
   }
 }
 
+// ===== ДИСПЕТЧЕР (без изменений) =====
 function startDispatcherGame() {
   showScene(jDispatcherScene);
   dispatcherResult.style.display = 'none';
